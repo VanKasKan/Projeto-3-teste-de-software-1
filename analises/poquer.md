@@ -1,17 +1,8 @@
 # Critérios de teste — poquer
 
-> Orientação: As linhas preenchidas usam um pedido fictício e servem para testar a montagem dos prompts. Substituam todas essas linhas pela análise da funcionalidade deste arquivo antes de preparar o plano oficial. Acrescentem uma linha por classe, fronteira, regra ou obrigação de cobertura. Se um critério não se aplicar, substituam sua tabela por uma justificativa breve.
-
-> Orientação: Registrem somente os critérios e seus resultados de análise. A LLM escolhe os valores de entrada para cada caso, determina o resultado esperado e escreve os testes JUnit.
-
 ### Análise caixa-preta do grupo
 
-> Orientação: Usem a especificação como fonte. Considerem a composição da mão, os naipes, as repetições e as posições permitidas do ás.
-
 #### Classes de equivalência
-
-> Orientação: Informem o parâmetro ou regra, deem um nome à classe e descrevam a faixa ou propriedade que inclui seus membros. Registrem classes válidas e inválidas quando previstas.
-definição: sequência refere-se 
 
 | Parâmetro ou regra | Classe de equivalência | Domínio ou condição |
 |---|---|---|
@@ -37,11 +28,7 @@ definição: sequência refere-se
 | Sequência de cartas |`UM_PAR` | mão possui duas cartas do mesmo valor E NÃO É`DOIS_PARES` | 
 | Sequência de cartas |`CARTA_ALTA` | se não for `UM_PAR` |
 
-
-
 #### Valores-limite
-
-> Orientação: Indiquem o valor onde muda a validade ou o comportamento e descrevam as classes que ele separa. Esclareçam a qual classe pertence o próprio limite.
 
 | Parâmetro ou regra | Valor-limite | Classes separadas e inclusão do limite |
 |---|---|---|
@@ -61,8 +48,6 @@ definição: sequência refere-se
 
 #### Tabela de decisão
 
-> Orientação: Uma linha descreve uma combinação geral de condições e a ação que a especificação prevê. Usem estados ou categorias, como condição satisfeita, condição insatisfeita ou indiferente, quando couber.
-
 | Regra | Combinação de condições | Ação prevista na especificação |
 |---|---|---|
 | EXC-01 | Lista nula ou elemento nulo | retorna NullPointerException |
@@ -81,8 +66,6 @@ definição: sequência refere-se
 
 ### Análise caixa-branca do grupo
 
-> Orientação: Usem o código de produção. Na primeira coluna, indiquem o método e o trecho ou a decisão. Na segunda, descrevam em linguagem natural como a decisão, condição ou caminho funciona. Na terceira, indiquem quais resultados de decisão, ramos ou caminhos a suíte deve exercitar. Se houver curto-circuito, indiquem quando uma condição posterior chega a ser avaliada.
-
 | Método ou trecho | Decisão, condição ou caminho | Obrigação de cobertura |
 |---|---|---|
 |classificar, linha55| Verifica se cartas tem o mesmo naipe e se formam uma sequência alta com Às | Se verdadeiro, classifica como `EQUENCIA_REAL_DO_MESMO_NAIPE`, se falso ignora |
@@ -94,4 +77,3 @@ definição: sequência refere-se
 |classificar, linha73| Verifica se algum valor de carta se repete exatamente 3 vezes | Se verdadeiro classifica como `TRINCA`, se falso ignora |
 |classificar, linha76| Verifica se há 02 valores distintos, os quais se cada um se repete exatamente 2 vezes nas cartas | Se verdadeiro classifica como `DOIS_PARES`, se falso ignora |
 |classificar, linha79| Verifica se algum valor de carta se repete exatamente 2 vezes | Se verdadeiro classifica como `UM_PARES`, se falso classifica como `CARTA_ALTA` |
-
