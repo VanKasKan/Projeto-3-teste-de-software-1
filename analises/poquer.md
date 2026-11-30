@@ -68,7 +68,7 @@
 
 | Método ou trecho | Decisão, condição ou caminho | Obrigação de cobertura |
 |---|---|---|
-|classificar, linha55| Verifica se cartas tem o mesmo naipe e se formam uma sequência alta com Às | Se verdadeiro, classifica como `EQUENCIA_REAL_DO_MESMO_NAIPE`, se falso ignora |
+|classificar, linha55| Verifica se cartas tem o mesmo naipe e se formam uma sequência alta com Às | Se verdadeiro, classifica como `SEQUENCIA_REAL_DO_MESMO_NAIPE`, se falso ignora |
 |classificar, linha58| Verifica se cartas tem o mesmo naipe e se formam uma sequência | Se verdadeiro classifica como `SEQUENCIA_DO_MESMO_NAIPE`, se falso ignora |
 |classificar, linha61| Verifica se algum valor de carta se repete exatamente 4 vezes | Se verdadeiro classifica como `QUADRA`, se falso ignora |
 |classificar, linha64| Verifica se algum valor de carta se repete exatamente 3 vezes e se algum outro valor se repete exatamente 2 vezes | Se verdadeiro classifica como `TRINCA_E_PAR`, se falso ignora |
