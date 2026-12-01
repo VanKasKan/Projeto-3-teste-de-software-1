@@ -74,27 +74,6 @@ public enum SituacaoAcademica {
 }
 ```
 
-## Especificação
-
-### Entradas válidas
-
-As três notas devem ser finitas e pertencer a [0, 10]. A frequência, em porcentagem inteira já calculada sobre a base aplicável, deve pertencer a [0, 100].
-
-### Resultados e exceções
-
-Cada nota é arredondada para uma casa decimal com `HALF_UP`. A média aritmética dessas três notas também é arredondada para uma casa decimal com `HALF_UP`. As decisões usam os valores arredondados.
-
-| Condição | `SituacaoAcademica` |
-|---|---|
-| Frequência abaixo de 75% e média menor que 3 | `REMF` — reprovado por média e faltas |
-| Frequência abaixo de 75% e média de pelo menos 3 | `REPF` — reprovado por faltas |
-| Frequência de pelo menos 75% e média menor que 3 | `REP` — reprovado por média |
-| Frequência de pelo menos 75% e média de pelo menos 7 | `APR` — aprovado por média |
-| Frequência de pelo menos 75%, média de 5 até abaixo de 7 e todas as notas de pelo menos 3 | `APRN` — aprovado por notas |
-| Frequência de pelo menos 75% e demais casos com média de pelo menos 3 | `REC` — em recuperação |
-
-Para entradas com um único argumento inválido, nulos provocam `NullPointerException` e valores fora do domínio, incluindo notas não finitas, provocam `IllegalArgumentException`.
-
 ## Análise
 
 # Critérios de teste — academico
@@ -122,14 +101,21 @@ Para entradas com um único argumento inválido, nulos provocam `NullPointerExce
 
 #### Tabela de decisão
 
-| Regra | Combinação de condições | Ação prevista na especificação |
-|---|---|---|
-| APR-01|Frequencia >= 75% e Média >= 7 |APR - Aprovado por Média|
-| APR-02|Frequencia >= 75% e Média >= 5 e < 7 e todas as notas >= 3 |APMN - Aprovado por Nota|
-| REP-01|Frequencia >= 75% e Média <= 3|REP - Reprovado por Média|
-| REP-02|Frequencia < 75% e Média >= 3|REPF - Reprovado por Faltas|
-| REP-03|Frequencia < 75% e Média < 3|REMF - Reprovado por Média e Faltas|
-| REC|Frequencia >= 75% e Média >= 3 e < 5 |REC - Em recuperação|
+|CONDIÇÕES/AÇÕES | APR-01 | APR-02 | REP-01 | REP-02 | REP-03 | REC-01 | REC-02 |
+|---|---|---|---|---|---|---|---|
+|FREQUÊNCIA >= 75%? | Sim | Sim | Sim | Não | Não | Sim | Sim|
+|FREQUÊNCIA<75%? | Não | Não | Não | Sim | Sim | Não | Não|
+|MÉDIA >= 7? | Sim | Não | Não | Não | Não | Não | Não|
+|MÉDIA >= 5 e<7? | Não | Sim | Não | Não | Não | Sim | Não|
+|MÉDIA >= 3 e<5? | Não | Não | Não | Sim | Não | Não | Sim|
+|MÉDIA<3? | Não | Não | Sim | Não | Sim | Não | Não|
+|Pelo menos uma nota<3? | Não | Não | Não garantido | Não garantido | Não garantido | Sim | Não garantido|
+|Atribuído APR | X | --- | --- | --- | --- | --- | ---|
+|Atribuído APMN | --- | X | --- | --- | --- | --- | ---|
+|Atribuído REP | --- | --- | X | --- | --- | --- | ---|
+|Atribuído REPF | --- | --- | --- | X | --- | --- | ---|
+|Atribuído REMF | --- | --- | --- | --- | X | --- | ---|
+|Atribuído REC | --- | --- | --- | --- | --- | X | X|
 
 ### Análise caixa-branca do grupo
 

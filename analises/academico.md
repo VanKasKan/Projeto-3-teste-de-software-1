@@ -23,15 +23,21 @@
 
 #### Tabela de decisão
 
-| Regra | Combinação de condições | Ação prevista na especificação |
-|---|---|---|
-| APR-01|Frequencia >= 75% e Média >= 7 |APR - Aprovado por Média|
-| APR-02|Frequencia >= 75% e Média >= 5 e < 7 e todas as notas >= 3 |APMN - Aprovado por Nota|
-| REP-01|Frequencia >= 75% e Média <= 3|REP - Reprovado por Média|
-| REP-02|Frequencia < 75% e Média >= 3|REPF - Reprovado por Faltas|
-| REP-03|Frequencia < 75% e Média < 3|REMF - Reprovado por Média e Faltas|
-| REC|Frequencia >= 75% e Média >= 3 e < 5 |REC - Em recuperação|
-
+|CONDIÇÕES/AÇÕES | APR-01 | APR-02 | REP-01 | REP-02 | REP-03 | REC-01 | REC-02 |
+|---|---|---|---|---|---|---|---|
+|FREQUÊNCIA >= 75%? | Sim | Sim | Sim | Não | Não | Sim | Sim|
+|FREQUÊNCIA<75%? | Não | Não | Não | Sim | Sim | Não | Não|
+|MÉDIA >= 7? | Sim | Não | Não | Não | Não | Não | Não|
+|MÉDIA >= 5 e<7? | Não | Sim | Não | Não | Não | Sim | Não|
+|MÉDIA >= 3 e<5? | Não | Não | Não | Sim | Não | Não | Sim|
+|MÉDIA<3? | Não | Não | Sim | Não | Sim | Não | Não|
+|Pelo menos uma nota<3? | Não | Não | Não garantido | Não garantido | Não garantido | Sim | Não garantido|
+|Atribuído APR | X | --- | --- | --- | --- | --- | ---|
+|Atribuído APMN | --- | X | --- | --- | --- | --- | ---|
+|Atribuído REP | --- | --- | X | --- | --- | --- | ---|
+|Atribuído REPF | --- | --- | --- | X | --- | --- | ---|
+|Atribuído REMF | --- | --- | --- | --- | X | --- | ---|
+|Atribuído REC | --- | --- | --- | --- | --- | X | X|
 ### Análise caixa-branca do grupo
 
 | Método ou trecho | Decisão, condição ou caminho | Obrigação de cobertura |
