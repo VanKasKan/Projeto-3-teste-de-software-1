@@ -99,42 +99,53 @@ Para entradas com um único argumento inválido, nulos provocam `NullPointerExce
 
 # Critérios de teste — academico
 
-> Orientação: Substituam todos os campos entre colchetes. Acrescentem uma linha por classe, fronteira, regra ou obrigação de cobertura. Se um critério não se aplicar, substituam sua tabela por uma justificativa breve.
-
-> Orientação: Registrem somente os critérios e seus resultados de análise. A LLM escolhe os valores de entrada para cada caso, determina o resultado esperado e escreve os testes JUnit.
-
 ### Análise caixa-preta do grupo
-
-> Orientação: Usem a especificação como fonte. Considerem notas, frequência, arredondamento e as regras de classificação da situação acadêmica.
 
 #### Classes de equivalência
 
-> Orientação: Informem o parâmetro ou regra, deem um nome à classe e descrevam a faixa ou propriedade que inclui seus membros. Registrem classes válidas e inválidas quando previstas.
-
 | Parâmetro ou regra | Classe de equivalência | Domínio ou condição |
 |---|---|---|
-| [parâmetro ou regra] | [nome e validade da classe] | [faixa ou propriedade que define a classe] |
+| Frequência| faixa válida | Inteiros de 0 a 100|
+| Frequencia| faixa inválida| Inteiros menores que 0 e maiores que 100|
+| Notas| Faixa Válida | Float entre 0 e 10 |
+| Notas| Faixa Inválida| Float menores que 0 e maiores que 10|
+| Notas| Faixa Inválido| Números não finitos|
 
 #### Valores-limite
 
-> Orientação: Indiquem o valor onde muda a validade ou o comportamento e descrevam as classes que ele separa. Esclareçam a qual classe pertence o próprio limite.
-
 | Parâmetro ou regra | Valor-limite | Classes separadas e inclusão do limite |
 |---|---|---|
-| [parâmetro ou regra] | [valor da fronteira] | [classes de cada lado e classe do limite] |
+| Frequência| 0 | Inteiros até 0 é válido. Abaixo de 0 é inválido|
+| Frequência| 100 | Inteiros até 100 é válido. Acima de 100 é inválido|
+| Nota| 0 | Float até 0 é válido. Menor que 0 é inválido|
+| Nota| 10 | Float até 10.0 é válido. Maior que 10.0 é inválido|
 
 #### Tabela de decisão
 
-> Orientação: Uma linha descreve uma combinação geral de condições e a ação que a especificação prevê. Usem estados ou categorias, como condição satisfeita, condição insatisfeita ou indiferente, quando couber.
-
-| Regra | Combinação de condições | Ação prevista na especificação |
-|---|---|---|
-| [identificador da regra] | [condições e estados aplicáveis] | [ação geral] |
-
+|CONDIÇÕES/AÇÕES | APR-01 | APR-02 | REP-01 | REP-02 | REP-03 | REC-01 | REC-02 |
+|---|---|---|---|---|---|---|---|
+|FREQUÊNCIA >= 75%? | Sim | Sim | Sim | Não | Não | Sim | Sim|
+|FREQUÊNCIA<75%? | Não | Não | Não | Sim | Sim | Não | Não|
+|MÉDIA >= 7? | Sim | Não | Não | Não | Não | Não | Não|
+|MÉDIA >= 5 e<7? | Não | Sim | Não | Não | Não | Sim | Não|
+|MÉDIA >= 3 e<5? | Não | Não | Não | Sim | Não | Não | Sim|
+|MÉDIA<3? | Não | Não | Sim | Não | Sim | Não | Não|
+|Pelo menos uma nota<3? | Não | Não | Não garantido | Não garantido | Não garantido | Sim | Não garantido|
+|Atribuído APR | X | --- | --- | --- | --- | --- | ---|
+|Atribuído APMN | --- | X | --- | --- | --- | --- | ---|
+|Atribuído REP | --- | --- | X | --- | --- | --- | ---|
+|Atribuído REPF | --- | --- | --- | X | --- | --- | ---|
+|Atribuído REMF | --- | --- | --- | --- | X | --- | ---|
+|Atribuído REC | --- | --- | --- | --- | --- | X | X|
 ### Análise caixa-branca do grupo
-
-> Orientação: Usem o código de produção. Na primeira coluna, indiquem o método e o trecho ou a decisão. Na segunda, descrevam em linguagem natural como a decisão, condição ou caminho funciona. Na terceira, indiquem quais resultados de decisão, ramos ou caminhos a suíte deve exercitar. Se houver curto-circuito, indiquem quando uma condição posterior chega a ser avaliada.
 
 | Método ou trecho | Decisão, condição ou caminho | Obrigação de cobertura |
 |---|---|---|
-| [método ou referência ao trecho] | [descrição estrutural] | [resultados, ramos ou caminhos a exercitar] |
+| consolidarParcialmente, linha 24| Verifica se o valor da frequÊncia é inválido| Se for inválido, ThrowIllegalArgument. Se não, ignora. |
+| consolidarParcialmente, linha 34| Verifica se a média for menor que 3, e se for, verifica se é reprovado por média ou por média e falta| Retorna REMF se por média e falta, REP se por média Se não for menor que 3, ignora.|
+| consolidarParcialmente, linha 37| Verifica se a frequencia é menor que 75| Se for menor, retorna REPF, se for maior, ignora|
+| consolidarParcialmente, linha 40| Verifica se a média é maior ou igual a 7| Se verdadeiro, retorna APR, se não, ignora|
+| consolidarParcialmente, linha 44| Verifica se a média está > 5 e a menor nota é > 3| Se verdadeiro, retorna APRN, se falso, ignora. |
+| consolidarParcialmente | Todas as condicionais foram ignoradas | Retorna REC.
+| arredondarNota | Verifica se a nota ou média possuem mais que duas casas decimais após a vírgula | Arredonda para cima  para a primeira casa decimal após a vírgula|
+| arredondarNota, linha 52| Verifica a validade da nota, no caso se ela é um número finito e entre 0 e 10| Se for inválido, ThrowIllegalArgument, se não, ignora.|
