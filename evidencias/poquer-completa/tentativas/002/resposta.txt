@@ -1,0 +1,158 @@
+package br.com.poquer;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class MaoTest {
+
+    // Helper to create a hand
+    private Mao mao(ValorCarta[] valores, Naipe[] naipes) {
+        return new Mao(List.of(valores), List.of(naipes));
+    }
+
+    @Nested
+    @DisplayName("Validação de entrada")
+    class ValidacaoEntrada {
+
+        @Test
+        void deveLancarNullPointerExceptionQuandoListaValoresEhNula() {
+            List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
+            Executable criacao = () -> new Mao(null, naipes);
+            assertThrows(NullPointerException.class, criacao);
+        }
+
+        @Test
+        void deveLancarNullPointerExceptionQuandoListaNaipesEhNula() {
+            List<ValorCarta> valores = List.of(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO);
+            Executable criacao = () -> new Mao(valores, null);
+            assertThrows(NullPointerException.class, criacao);
+        }
+
+        @Test
+        void deveLancarNullPointerExceptionQuandoAlgumValorEhNulo() {
+            List<ValorCarta> valores = List.of(ValorCarta.AS, null, ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO);
+            List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
+            Executable criacao = () -> new Mao(valores, naipes);
+            assertThrows(NullPointerException.class, criacao);
+        }
+
+        @Test
+        void deveLancarNullPointerExceptionQuandoAlgumNaipeEhNulo() {
+            List<ValorCarta> valores = List.of(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO);
+            List<Naipe> naipes = List.of(Naipe.COPAS, null, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
+            Executable criacao = () -> new Mao(valores, naipes);
+            assertThrows(NullPointerException.class, criacao);
+        }
+
+        @Test
+        void deveLancarIllegalArgumentExceptionQuandoTamanhoDiferenteDeCinco() {
+            List<ValorCarta> valores = List.of(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES);
+            List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS);
+            Executable criacao = () -> new Mao(valores, naipes);
+            assertThrows(IllegalArgumentException.class, criacao);
+        }
+
+        @Test
+        void deveLancarIllegalArgumentExceptionQuandoCartasDuplicadas() {
+            ValorCarta[] valores = {ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES, ValorCarta.AS, ValorCarta.CINCO};
+            Naipe[] naipes = {Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.COPAS, Naipe.ESPADAS};
+            Executable criacao = () -> mao(valores, naipes);
+            assertThrows(IllegalArgumentException.class, criacao);
+        }
+    }
+
+    @Nested
+    @DisplayName("Classificações de mão")
+    class Classificacoes {
+
+        @Test
+        void sequenciaRealDoMesmoNaipe() {
+            ValorCarta[] v = {ValorCarta.DEZ, ValorCarta.VALETE, ValorCarta.DAMA, ValorCarta.REI, ValorCarta.AS};
+            Naipe[] n = {Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS};
+            assertEquals(ClassificacaoMao.SEQUENCIA_REAL_DO_MESMO_NAIPE, mao(v, n).classificar());
+        }
+
+        @Test
+        void sequenciaDoMesmoNaipe() {
+            ValorCarta[] v = {ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO, ValorCarta.SEIS, ValorCarta.SETE};
+            Naipe[] n = {Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS};
+            assertEquals(ClassificacaoMao.SEQUENCIA_DO_MESMO_NAIPE, mao(v, n).classificar());
+        }
+
+        @Test
+        void quadra() {
+            ValorCarta[] v = {ValorCarta.REI, ValorCarta.REI, ValorCarta.REI, ValorCarta.REI, ValorCarta.AS};
+            Naipe[] n = {Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS};
+            assertEquals(ClassificacaoMao.QUADRA, mao(v, n).classificar());
+        }
+
+        @Test
+        void trincaEPar() {
+            ValorCarta[] v = {ValorCarta.NOVE, ValorCarta.NOVE, ValorCarta.NOVE, ValorCarta.DAMA, ValorCarta.DAMA};
+            Naipe[] n = {Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.COPAS, Naipe.OUROS};
+            assertEquals(ClassificacaoMao.TRINCA_E_PAR, mao(v, n).classificar());
+        }
+
+        @Test
+        void cincoDoMesmoNaipeSemSequencia() {
+            ValorCarta[] v = {ValorCarta.AS, ValorCarta.TRES, ValorCarta.CINCO, ValorCarta.SETE, ValorCarta.NOVE};
+            Naipe[] n = {Naipe.PAUS, Naipe.PAUS, Naipe.PAUS, Naipe.PAUS, Naipe.PAUS};
+            assertEquals(ClassificacaoMao.CINCO_DO_MESMO_NAIPE, mao(v, n).classificar());
+        }
+
+        @Test
+        void sequenciaComNaipeMisturado() {
+            ValorCarta[] v = {ValorCarta.QUATRO, ValorCarta.CINCO, ValorCarta.SEIS, ValorCarta.SETE, ValorCarta.OITO};
+            Naipe[] n = {Naipe.COPAS, Naipe.OUROS, Naipe.COPAS, Naipe.OUROS, Naipe.COPAS};
+            assertEquals(ClassificacaoMao.SEQUENCIA, mao(v, n).classificar());
+        }
+
+        @Test
+        void trinca() {
+            ValorCarta[] v = {ValorCarta.VALETE, ValorCarta.VALETE, ValorCarta.VALETE, ValorCarta.DOIS, ValorCarta.TRES};
+            Naipe[] n = {Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.COPAS, Naipe.OUROS};
+            assertEquals(ClassificacaoMao.TRINCA, mao(v, n).classificar());
+        }
+
+        @Test
+        void doisPares() {
+            ValorCarta[] v = {ValorCarta.CINCO, ValorCarta.CINCO, ValorCarta.NOVE, ValorCarta.NOVE, ValorCarta.AS};
+            Naipe[] n = {Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS};
+            assertEquals(ClassificacaoMao.DOIS_PARES, mao(v, n).classificar());
+        }
+
+        @Test
+        void umPar() {
+            ValorCarta[] v = {ValorCarta.DAMA, ValorCarta.DAMA, ValorCarta.TRES, ValorCarta.SEIS, ValorCarta.NOVE};
+            Naipe[] n = {Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS};
+            assertEquals(ClassificacaoMao.UM_PAR, mao(v, n).classificar());
+        }
+
+        @Test
+        void cartaAlta() {
+            ValorCarta[] v = {ValorCarta.AS, ValorCarta.TRES, ValorCarta.CINCO, ValorCarta.SETE, ValorCarta.NOVE};
+            Naipe[] n = {Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS};
+            assertEquals(ClassificacaoMao.CARTA_ALTA, mao(v, n).classificar());
+        }
+
+        @Test
+        void sequenciaBaixaComAsNoInicio() {
+            ValorCarta[] v = {ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO};
+            Naipe[] n = {Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS};
+            assertEquals(ClassificacaoMao.SEQUENCIA, mao(v, n).classificar());
+        }
+
+        @Test
+        void sequenciaAltaComAsNoFimMasNaipeDiferente() {
+            ValorCarta[] v = {ValorCarta.DEZ, ValorCarta.VALETE, ValorCarta.DAMA, ValorCarta.REI, ValorCarta.AS};
+            Naipe[] n = {Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.OUROS};
+            assertEquals(ClassificacaoMao.SEQUENCIA, mao(v, n).classificar());
+        }
+    }
+}

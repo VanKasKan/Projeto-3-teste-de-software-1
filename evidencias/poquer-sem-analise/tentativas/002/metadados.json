@@ -1,0 +1,31 @@
+{
+  "perfil": "poquer-sem-analise",
+  "tentativa": 2,
+  "inicio_utc": "2026-12-02T00:31:38.822349+00:00",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "requisicao_sha256": "235637ef0d773d34e067694592c031952798dc660ee2dd97f27094d53828b2b1",
+  "cabecalhos_requisicao": {
+    "Content-Type": "application/json",
+    "User-Agent": "analise-empirica-testes-llms/1.0"
+  },
+  "evidencia": "poquer-sem-analise/tentativas/002",
+  "http": 429,
+  "cabecalhos": {
+    "date": "Wed, 02 Dec 2026 00:31:39 GMT",
+    "content-type": "application/json",
+    "retry-after": "2",
+    "x-ratelimit-limit-requests": "1000",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "995",
+    "x-ratelimit-remaining-tokens": "5106",
+    "x-ratelimit-reset-requests": "7m12s",
+    "x-ratelimit-reset-tokens": "21.705s",
+    "x-request-id": "req_01m8t2m1shewra6kz0vhgy7x0b"
+  },
+  "credencial_omitida": false,
+  "resposta_sha256": "f7b8259cbf99e71e0034ef78ae95497b7c2e5fe2f229131e3a2f177d98bc3f17",
+  "estado": "erro_http",
+  "fim_utc": "2026-12-02T00:31:38.970064+00:00",
+  "duracao_s": 0.148,
+  "espera_s": 2
+}
