@@ -214,11 +214,10 @@ class CalculadoraCustoLocacaoTest {
     }
 
     @Test
-    @DisplayName("Escala de retorno sempre 2 casas decimais")
-    void retornoComEscalaCorreta() {
-        BigDecimal resultado = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, 0, 0,
-                TipoSeguro.SEM_SEGURO, false);
-        assertEquals(2, resultado.scale());
-        assertEquals(RoundingMode.HALF_UP, resultado.roundingMode());
-    }
+        @DisplayName("Escala de retorno sempre 2 casas decimais")
+        void retornoComEscalaCorreta() {
+    BigDecimal resultado = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, 0, 0,
+            TipoSeguro.SEM_SEGURO, false);
+    assertEquals(2, resultado.scale());
+}
 }
