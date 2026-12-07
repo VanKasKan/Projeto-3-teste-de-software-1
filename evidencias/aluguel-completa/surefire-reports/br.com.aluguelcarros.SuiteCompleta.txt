@@ -1,0 +1,12 @@
+-------------------------------------------------------------------------------
+Test set: br.com.aluguelcarros.SuiteCompleta
+-------------------------------------------------------------------------------
+Tests run: 28, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.419 s <<< FAILURE! -- in br.com.aluguelcarros.SuiteCompleta
+br.com.aluguelcarros.SuiteCompleta.grandeNumeroDeDiarias -- Time elapsed: 0.013 s <<< ERROR!
+java.lang.IllegalArgumentException: Quilometragem rodada não pode ser negativa
+	at br.com.aluguelcarros.CalculadoraCustoLocacao.calcularCustoLocacao(CalculadoraCustoLocacao.java:37)
+	at br.com.aluguelcarros.SuiteCompleta.grandeNumeroDeDiarias(SuiteCompleta.java:270)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+

@@ -8,7 +8,7 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-class MaoTest {
+class SuiteSemEspecificacao {
 
     private Mao criarMao(List<ValorCarta> valores, List<Naipe> naipes) {
         return new Mao(valores, naipes);

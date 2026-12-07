@@ -11,7 +11,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class MaoTest {
+class SuiteSemCodigo {
 
     private Mao criarMao(List<ValorCarta> valores, List<Naipe> naipes) {
         return new Mao(valores, naipes);

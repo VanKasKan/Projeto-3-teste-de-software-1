@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class CalculadoraCustoLocacaoTest {
+class SuiteSemAnalise {
 
     private final CalculadoraCustoLocacao calculadora = new CalculadoraCustoLocacao();
 

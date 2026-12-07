@@ -1,0 +1,24 @@
+-------------------------------------------------------------------------------
+Test set: br.com.poquer.SuiteSemEspecificacao
+-------------------------------------------------------------------------------
+Tests run: 17, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.402 s <<< FAILURE! -- in br.com.poquer.SuiteSemEspecificacao
+br.com.poquer.SuiteSemEspecificacao.deveLancarNullPointerExceptionQuandoAlgumValorEhNulo -- Time elapsed: 0.026 s <<< ERROR!
+java.lang.NullPointerException
+	at java.base/java.util.Objects.requireNonNull(Objects.java:220)
+	at java.base/java.util.ImmutableCollections.listFromTrustedArray(ImmutableCollections.java:232)
+	at java.base/java.util.List.of(List.java:1009)
+	at br.com.poquer.SuiteSemEspecificacao.deveLancarNullPointerExceptionQuandoAlgumValorEhNulo(SuiteSemEspecificacao.java:35)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+br.com.poquer.SuiteSemEspecificacao.deveLancarNullPointerExceptionQuandoAlgumNaipeEhNulo -- Time elapsed: 0.003 s <<< ERROR!
+java.lang.NullPointerException
+	at java.base/java.util.Objects.requireNonNull(Objects.java:220)
+	at java.base/java.util.ImmutableCollections.listFromTrustedArray(ImmutableCollections.java:232)
+	at java.base/java.util.List.of(List.java:1009)
+	at br.com.poquer.SuiteSemEspecificacao.deveLancarNullPointerExceptionQuandoAlgumNaipeEhNulo(SuiteSemEspecificacao.java:44)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+

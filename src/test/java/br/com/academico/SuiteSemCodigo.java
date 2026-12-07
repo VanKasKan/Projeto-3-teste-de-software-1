@@ -10,7 +10,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class ConsolidacaoParcialTest {
+class SuiteSemCodigo {
 
     // ---------- casos válidos ----------
     @Test

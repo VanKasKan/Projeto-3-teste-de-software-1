@@ -1,0 +1,17 @@
+-------------------------------------------------------------------------------
+Test set: br.com.academico.SuiteSemEspecificacao
+-------------------------------------------------------------------------------
+Tests run: 38, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.539 s <<< FAILURE! -- in br.com.academico.SuiteSemEspecificacao
+br.com.academico.SuiteSemEspecificacao.mediaEntre3e5FrequenciaAcima75DeveRetornarREP -- Time elapsed: 0.017 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <REP> but was: <REC>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at br.com.academico.SuiteSemEspecificacao.mediaEntre3e5FrequenciaAcima75DeveRetornarREP(SuiteSemEspecificacao.java:108)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+

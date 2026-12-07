@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.*;
 
-class ConsolidacaoParcialTest {
+class SuiteSemEspecificacao {
 
     // Helper to compute expected media rounding as in the implementation
     private static BigDecimal mediaRounded(Float n1, Float n2, Float n3) {

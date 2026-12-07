@@ -9,7 +9,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class MaoTest {
+class SuiteCompleta {
 
     // Helper to create a hand
     private Mao mao(ValorCarta[] valores, Naipe[] naipes) {

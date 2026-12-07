@@ -8,7 +8,7 @@ import java.math.RoundingMode;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-class CalculadoraCustoLocacaoTest {
+class SuiteSemEspecificacao {
 
     private final CalculadoraCustoLocacao calc = new CalculadoraCustoLocacao();
 

@@ -1,0 +1,15 @@
+{
+  "br/com/academico/SuiteCompleta.java": "br/com/academico/ConsolidacaoParcial.java",
+  "br/com/academico/SuiteSemAnalise.java": "br/com/academico/ConsolidacaoParcial.java",
+  "br/com/academico/SuiteSemCodigo.java":"br/com/academico/ConsolidacaoParcial.java",
+  "br/com/academico/SuiteSemEspecificacao.java": "br/com/academico/ConsolidacaoParcial.java",
+  "br/com/aluguelcarros/SuiteCompleta.java": "br/com/aluguelcarros/CalculadoraCustoLocacao.java",
+  "br/com/aluguelcarros/SuiteSemAnalise.java": "br/com/aluguelcarros/CalculadoraCustoLocacao.java",
+  "br/com/aluguelcarros/SuiteSemCodigo.java":"br/com/aluguelcarros/CalculadoraCustoLocacao.java",
+  "br/com/aluguelcarros/SuiteSemEspecificacao.java":  "br/com/aluguelcarros/CalculadoraCustoLocacao.java",
+  "br/com/poquer/SuiteCompleta.java": "br/com/poquer/ClassificacaoMao.java",
+  "br/com/poquer/SuiteSemAnalise.java": "br/com/poquer/ClassificacaoMao.java",
+  "br/com/poquer/SuiteSemCodigo.java":"br/com/poquer/ClassificacaoMao.java",
+  "br/com/poquer/SuiteSemEspecificacao.java": "br/com/poquer/ClassificacaoMao.java",
+  "br/com/poquer/ClassificacaoMao.java": "br/com/poquer/ClassificacaoMao.java"
+}

@@ -9,7 +9,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-class CalculadoraCustoLocacaoTest {
+class SuiteSemCodigo {
 
     private final CalculadoraCustoLocacao calc = new CalculadoraCustoLocacao();
 

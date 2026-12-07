@@ -1,0 +1,23 @@
+-------------------------------------------------------------------------------
+Test set: br.com.poquer.SuiteSemAnalise
+-------------------------------------------------------------------------------
+Tests run: 19, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.278 s <<< FAILURE! -- in br.com.poquer.SuiteSemAnalise
+br.com.poquer.SuiteSemAnalise.elementoNulo -- Time elapsed: 0.015 s <<< ERROR!
+java.lang.NullPointerException
+	at java.base/java.util.Objects.requireNonNull(Objects.java:220)
+	at java.base/java.util.ImmutableCollections.listFromTrustedArray(ImmutableCollections.java:232)
+	at java.base/java.util.List.of(List.java:1009)
+	at br.com.poquer.SuiteSemAnalise.elementoNulo(SuiteSemAnalise.java:142)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+br.com.poquer.SuiteSemAnalise.quadraPrioridadeSobreSequenciaMesmoNaipe -- Time elapsed: 0.003 s <<< ERROR!
+java.lang.IllegalArgumentException: Uma mão deve conter cinco cartas distintas
+	at br.com.poquer.Mao.<init>(Mao.java:22)
+	at br.com.poquer.SuiteSemAnalise.criarMao(SuiteSemAnalise.java:17)
+	at br.com.poquer.SuiteSemAnalise.quadraPrioridadeSobreSequenciaMesmoNaipe(SuiteSemAnalise.java:184)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
