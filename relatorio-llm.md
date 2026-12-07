@@ -4,25 +4,25 @@ Substituam os campos entre colchetes. Preservem os títulos, os nomes dos perfis
 
 ## Identificação e ambiente
 
-- Integrantes: [nomes completos da dupla ou trio]
-- artifactId: [valor no pom.xml]
-- Java: [versão]
+- Integrantes: Gustavo Fernando Nicacio da Silva, Ian Silva cruz de Medeiros e João Pereira da Costa Neto 
+- artifactId: GustavoFernando-IanSilva-JoaoPereira
+- Java: 25
 - Maven: [versão]
-- Sistema operacional: [nome e versão]
+- Sistema operacional: Linux/Windows
 
 ## Reprodução das consultas por API
 
 - Configuração oficial: Groq Free, `openai/gpt-oss-120b`
-- Python: [versão]
+- Python: 3
 - Plano congelado: [manifesto](plano-llm/manifesto.json)
 - Ordem, tentativas e metadados: [log da API](evidencias/eventos.jsonl)
 - Comando utilizado: `python3 scripts/gerar_testes_llm.py gerar`
 - Instruções de acesso, validação e reprodução: [guia do projeto](docs/consulta-llm.md)
-- Incidentes e desvios observados: [perfis afetados e descrição, ou nenhum]
+- Incidentes e desvios observados: nenhum
 
 ## Análises anteriores às consultas
 
-Preencham os arquivos abaixo antes da geração. Registrem as classes de equivalência, os valores-limite, as tabelas de decisão e as obrigações de cobertura aplicáveis. Justifiquem critérios dispensados quando necessário. Os casos concretos e seus oráculos serão projetados pela LLM e discutidos após a geração.
+Arquivos com as classes de equivalência, os valores-limite e as tabelas de decisão.
 
 - [Aluguel](analises/aluguel.md)
 - [Pôquer](analises/poquer.md)
@@ -30,10 +30,18 @@ Preencham os arquivos abaixo antes da geração. Registrem as classes de equival
 
 ## Execuções e evidências
 
+o [comando] executado para executar os prompts foi:
+
+`python3 scripts/gerar_testes_llm.py preparar`
+
+`python3 scripts/gerar_testes_llm.py verificar`
+
+`python3 scripts/gerar_testes_llm.py gerar`
+
 | Perfil | Comando executado | Resultado da execução e justificativa, se necessário | Registro |
 |---|---|---|---|
-| aluguel-completa | [comando] | [resultado] | [registro](evidencias/aluguel-completa/registro.md) |
-| aluguel-sem-codigo | [comando] | [resultado] | [registro](evidencias/aluguel-sem-codigo/registro.md) |
+| aluguel-completa | [comando] | OK | [registro](evidencias/aluguel-completa/registro.md) |
+| aluguel-sem-codigo | [comando] | OK | [registro](evidencias/aluguel-sem-codigo/registro.md) |
 | aluguel-sem-especificacao | [comando] | [resultado] | [registro](evidencias/aluguel-sem-especificacao/registro.md) |
 | aluguel-sem-analise | [comando] | [resultado] | [registro](evidencias/aluguel-sem-analise/registro.md) |
 | poquer-completa | [comando] | [resultado] | [registro](evidencias/poquer-completa/registro.md) |
