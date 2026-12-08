@@ -42,35 +42,43 @@ o [comando] executado para executar os prompts foi:
 |---|---|---|---|
 | aluguel-completa | [comando] | OK | [registro](evidencias/aluguel-completa/registro.md) |
 | aluguel-sem-codigo | [comando] | OK | [registro](evidencias/aluguel-sem-codigo/registro.md) |
-| aluguel-sem-especificacao | [comando] | [resultado] | [registro](evidencias/aluguel-sem-especificacao/registro.md) |
-| aluguel-sem-analise | [comando] | [resultado] | [registro](evidencias/aluguel-sem-analise/registro.md) |
-| poquer-completa | [comando] | [resultado] | [registro](evidencias/poquer-completa/registro.md) |
-| poquer-sem-codigo | [comando] | [resultado] | [registro](evidencias/poquer-sem-codigo/registro.md) |
-| poquer-sem-especificacao | [comando] | [resultado] | [registro](evidencias/poquer-sem-especificacao/registro.md) |
-| poquer-sem-analise | [comando] | [resultado] | [registro](evidencias/poquer-sem-analise/registro.md) |
-| academico-completa | [comando] | [resultado] | [registro](evidencias/academico-completa/registro.md) |
-| academico-sem-codigo | [comando] | [resultado] | [registro](evidencias/academico-sem-codigo/registro.md) |
-| academico-sem-especificacao | [comando] | [resultado] | [registro](evidencias/academico-sem-especificacao/registro.md) |
-| academico-sem-analise | [comando] | [resultado] | [registro](evidencias/academico-sem-analise/registro.md) |
+| aluguel-sem-especificacao | [comando] | OK | [registro](evidencias/aluguel-sem-especificacao/registro.md) |
+| aluguel-sem-analise | [comando] | OK | [registro](evidencias/aluguel-sem-analise/registro.md) |
+| poquer-completa | [comando] | OK | [registro](evidencias/poquer-completa/registro.md) |
+| poquer-sem-codigo | [comando] | OK | [registro](evidencias/poquer-sem-codigo/registro.md) |
+| poquer-sem-especificacao | [comando] | OK | [registro](evidencias/poquer-sem-especificacao/registro.md) |
+| poquer-sem-analise | [comando] | OK | [registro](evidencias/poquer-sem-analise/registro.md) |
+| academico-completa | [comando] | OK | [registro](evidencias/academico-completa/registro.md) |
+| academico-sem-codigo | [comando] | OK | [registro](evidencias/academico-sem-codigo/registro.md) |
+| academico-sem-especificacao | [comando] | OK | [registro](evidencias/academico-sem-especificacao/registro.md) |
+| academico-sem-analise | [comando] | OK | [registro](evidencias/academico-sem-analise/registro.md) |
 
 ## Métricas por perfil
 
 Em testes executados, registrem o total do Surefire e informem falhas, erros e ignorados nas colunas próprias. Em exclusões, contem os testes removidos antes da execução. Para linhas e ramos, usem o contador da classe principal no XML JaCoCo. Para mutação, contem apenas `KILLED` como mortos e incluam todos os mutantes reportados no denominador. Em outros estados, discriminem os nomes e as contagens.
-
 | Perfil | Testes no Surefire | Falhas | Erros | Ignorados | Exclusões | Linhas cobertas/total | Ramos cobertos/total | KILLED/total | SURVIVED | NO_COVERAGE | TIMED_OUT | Outros estados |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| aluguel-completa | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| aluguel-sem-codigo | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| aluguel-sem-especificacao | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| aluguel-sem-analise | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| poquer-completa | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| poquer-sem-codigo | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| poquer-sem-especificacao | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| poquer-sem-analise | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| academico-completa | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| academico-sem-codigo | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| academico-sem-especificacao | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| academico-sem-analise | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
+|---|---:|---:|---:|---:|---|---|---|---|---|---|---|---|
+| aluguel-completa | 28 | 0 | 1 | 0 | 0 | `ND` | `ND` | [valor] | [valor] | [valor] | [valor] | [valor] |
+| aluguel-sem-codigo | 24 | 0 | 0 | 0 | 0 | 54/54 | 45/48 | [valor] | [valor] | [valor] | [valor] | [valor] |
+| aluguel-sem-especificacao | 22 | 0 | 0 | 0 | 0 | 54/54 | 46/48 | [valor] | [valor] | [valor] | [valor] | [valor] |
+| aluguel-sem-analise | 16 | 0 | 0 | 0 | 0 | 52/54 | 42/48 | [valor] | [valor] | [valor] | [valor] | [valor] |
+| poquer-completa | 18 | 0 | 2 | 0 | 0 | `ND`  | `ND` | [valor] | [valor] | [valor] | [valor] | [valor] |
+| poquer-sem-codigo | 0 | 0 | 0 | 0 | 0 | 45/45 | 45/46 | [valor] | [valor] | [valor] | [valor] | [valor] |
+| poquer-sem-especificacao | 17 | 0 | 2 | 0 | 0 | `ND`  | `ND` | [valor] | [valor] | [valor] | [valor] | [valor] |
+| poquer-sem-analise | 19 | 0 | 2 | 0 | 0 | `ND`  | `ND` | [valor] | [valor] | [valor] | [valor] | [valor] |
+| academico-completa | 22 | 1 | 0 | 0 | 0 | `ND`  | `ND` | [valor] | [valor] | [valor] | [valor] | [valor] |
+| academico-sem-codigo | 25 | 0 | 0 | 0 | 0 | `ND`  | `ND` | [valor] | [valor] | [valor] | [valor] | [valor] |
+| academico-sem-especificacao | 38 | 1 | 0 | 0 | 0 | 22/23 | 21/22 | [valor] | [valor] | [valor] | [valor] | [valor] |
+| academico-sem-analise | 18 | 0 | 0 | 0 | 0 | 22/23 | 21/22 | [valor] | [valor] | [valor] | [valor] | [valor] |
+
+| Subpasta | Linhas cobertas/total | Ramos cobertos/total |
+| :--- | :---: | :---: |
+| academico-sem-analise | 22/23 | 21/22 |
+| academico-sem-codigo | 22/23 | 21/22 |
+| aluguel-sem-analise | 52/54 | 42/48 |
+| aluguel-sem-codigo | 54/54 | 45/48 |
+| aluguel-sem-especificacao | 54/54 | 46/48 |
+| poquer-sem-codigo | 45/45 | 45/46 |
 
 ## Test smells por perfil
 
