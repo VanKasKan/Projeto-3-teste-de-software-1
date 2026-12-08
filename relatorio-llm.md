@@ -67,18 +67,9 @@ Em testes executados, registrem o total do Surefire e informem falhas, erros e i
 | poquer-sem-especificacao | 17 | 0 | 2 | 0 | 0 | `ND`  | `ND` | [valor] | [valor] | [valor] | [valor] | [valor] |
 | poquer-sem-analise | 19 | 0 | 2 | 0 | 0 | `ND`  | `ND` | [valor] | [valor] | [valor] | [valor] | [valor] |
 | academico-completa | 22 | 1 | 0 | 0 | 0 | `ND`  | `ND` | [valor] | [valor] | [valor] | [valor] | [valor] |
-| academico-sem-codigo | 25 | 0 | 0 | 0 | 0 | `ND`  | `ND` | [valor] | [valor] | [valor] | [valor] | [valor] |
-| academico-sem-especificacao | 38 | 1 | 0 | 0 | 0 | 22/23 | 21/22 | [valor] | [valor] | [valor] | [valor] | [valor] |
+| academico-sem-codigo | 25 | 0 | 0 | 0 | 0 | 22/23 | 21/22 | [valor] | [valor] | [valor] | [valor] | [valor] |
+| academico-sem-especificacao | 38 | 1 | 0 | 0 | 0 | 54/54 | 46/48 | [valor] | [valor] | [valor] | [valor] | [valor] |
 | academico-sem-analise | 18 | 0 | 0 | 0 | 0 | 22/23 | 21/22 | [valor] | [valor] | [valor] | [valor] | [valor] |
-
-| Subpasta | Linhas cobertas/total | Ramos cobertos/total |
-| :--- | :---: | :---: |
-| academico-sem-analise | 22/23 | 21/22 |
-| academico-sem-codigo | 22/23 | 21/22 |
-| aluguel-sem-analise | 52/54 | 42/48 |
-| aluguel-sem-codigo | 54/54 | 45/48 |
-| aluguel-sem-especificacao | 54/54 | 46/48 |
-| poquer-sem-codigo | 45/45 | 45/46 |
 
 ## Test smells por perfil
 
