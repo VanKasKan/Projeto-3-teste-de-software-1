@@ -2,23 +2,25 @@
 
 Copiem este modelo como `evidencias/<perfil>/registro.md` para cada perfil. Substituam os campos entre colchetes. Usem `não exposto` para informação que a ferramenta não apresenta e `não se aplica` quando o campo não couber.
 
-- Perfil: [nome do perfil]
-- Consulta e tentativas: [links relativos aos metadados em `tentativas/NNN/`]
-- Estado final da geração: [estado observado no resumo]
+- Perfil: poquer-sem-analise
+- Consulta e tentativas: [tentativas/001](tentativas/001), [tentativas/002](tentativas/002), [tentativas/003](tentativas/003)
+- Estado final da geração: ok
 - Ocorrências e decisões do grupo: [descrição, ou nenhuma]
 
 ## Arquivos do perfil
 
-| Evidência | Caminho relativo a este registro |
-|---|---|
-| Prompt enviado | `prompt.md` |
-| Corpo completo da requisição enviada, com instruções de sistema quando usadas e sem credenciais | `requisicao.json` |
-| Respostas e metadados por tentativa | `tentativas/NNN/` |
-| Saída da execução Maven | `execucao.log` |
-| Surefire | `surefire/` |
-| JaCoCo | `jacoco/` |
-| PIT | `pit/` |
-| tsDetect | `tsdetect/test-smells.csv` e `tsdetect/summary.json` |
+| Evidência | Caminho relativo a este registro                                                                         |
+|---|----------------------------------------------------------------------------------------------------------|
+| Prompt enviado | [prompt.md](prompt.md)                                                                                   |
+| Corpo completo da requisição enviada, com instruções de sistema quando usadas e sem credenciais | [requisicao.json ](requisicao.json)                                                                      |
+| Respostas e metadados por tentativa | [tentativas/001/](tentativas/001), [tentativas/002/](tentativas/002), [tentativas/003](tentativas/003) |
+| Saída da execução Maven | [execucao.log](execucao.log)                                                                             |
+| Surefire | [surefire](surefire-reports/)                                                                            |
+| JaCoCo | [jaCoCo](site/jacoco)                                                                                    |
+| PIT | [pit-reports](pit-reports/)                                                                              |
+| tsDetect | [tsdetect/test-smells.csv](tsdetect/summary.json) e [tsdetect/summary.json](tsdetect/test-smells.csv)    |
+
+
 
 Copiem os relatórios gerados mantendo os nomes originais. Listem abaixo os arquivos ou relatórios indisponíveis e os motivos.
 
