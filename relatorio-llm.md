@@ -4,10 +4,10 @@ Substituam os campos entre colchetes. Preservem os títulos, os nomes dos perfis
 
 ## Identificação e ambiente
 
-- Integrantes: Gustavo Fernando Nicacio da Silva, Ian Silva cruz de Medeiros e João Pereira da Costa Neto 
+- Integrantes: Gustavo Fernando Nicacio da Silva, Ian Silva cruz de Medeiros e Joao Pereira da Costa Neto 
 - artifactId: GustavoFernando-IanSilva-JoaoPereira
 - Java: 25
-- Maven: [versão]
+- Maven: Apache Maven 3.9.16
 - Sistema operacional: Linux/Windows
 
 ## Reprodução das consultas por API
