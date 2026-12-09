@@ -1,0 +1,68 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------< br.com.aluguelcarros:aluguel-carros-teste-estrutural >--------
+[INFO] Building aluguel-carros-teste-estrutural 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (instrumentar-experimento) @ aluguel-carros-teste-estrutural ---
+[INFO] argLine set to -javaagent:C:\\Users\\Jo�o\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\ProjetosC\\Projeto-3-teste-de-software-1\\target\\jacoco-academico-sem-especificacao.exec,append=false
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ aluguel-carros-teste-estrutural ---
+[INFO] skip non existing resourceDirectory C:\ProjetosC\Projeto-3-teste-de-software-1\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ aluguel-carros-teste-estrutural ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ aluguel-carros-teste-estrutural ---
+[INFO] skip non existing resourceDirectory C:\ProjetosC\Projeto-3-teste-de-software-1\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ aluguel-carros-teste-estrutural ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ aluguel-carros-teste-estrutural ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.com.academico.SuiteSemEspecificacao
+[ERROR] Tests run: 38, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.320 s <<< FAILURE! -- in br.com.academico.SuiteSemEspecificacao
+[ERROR] br.com.academico.SuiteSemEspecificacao.mediaEntre3e5FrequenciaAcima75DeveRetornarREP -- Time elapsed: 0.011 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <REP> but was: <REC>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at br.com.academico.SuiteSemEspecificacao.mediaEntre3e5FrequenciaAcima75DeveRetornarREP(SuiteSemEspecificacao.java:108)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   SuiteSemEspecificacao.mediaEntre3e5FrequenciaAcima75DeveRetornarREP:108 expected: <REP> but was: <REC>
+[INFO] 
+[ERROR] Tests run: 38, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.280 s
+[INFO] Finished at: 2026-12-08T03:55:44-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project aluguel-carros-teste-estrutural: There are test failures.
+[ERROR] 
+[ERROR] See C:\ProjetosC\Projeto-3-teste-de-software-1\target\surefire-reports\academico-sem-especificacao for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
