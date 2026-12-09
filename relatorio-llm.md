@@ -105,9 +105,19 @@ Calculem Completa menos cada ablação a partir das frações e arredondem apena
 
 ## Discussão
 
+## Ponto de vista do grupo
+
+A LLM conseguiu analisar os prompts gerados de forma consistente, mas parece ter falhado em criar uma suíte de testes que consiga ser verificado pelas ferramentas quando se tratatava da Suíte Completa. Isso pode mostrar que a LLM específica pode não ter conseguido lidar com o alto nível de contexto dos prompts que possuem todas as informações necessárias para criar a suíte, mas pôde inferir uma forma de fazer funcionar nos prompts com ablação.
+
+Sobre os testes das suítes, um ponto interessante é que o único teste do Poquer que conseguiu passar pelas suítes foi o Sem código. Isso levanta a hipótese de que o exemplo base de código para essa funcionalidade interferiu o suficiente na análise da LLM para que ela criasse uma suítes de testes não otimizadas que não passaram pelas ferramentas.
+
+No geral, a conclusão do grupo é que a LLM, apesar de ser capaz de realizar as análises, sofreu principalmente com o excesso de contexto necessário para poder gerar as suítes de forma que passassem nos testes das ferramentas que utilizamos.
+
+## 0 - Discussão acerca das evidências
+
 Rascunho com base nas 12 execuções de `evidencias.zip` (prompts, respostas do LLM, Surefire, JaCoCo, PIT, tsDetect e registros). Os oráculos contestados foram conferidos executando as classes da especificação, e as propostas de revisão passam nessa execução.
 
-## 0. Ressalvas que condicionam a comparação
+## 0.1 Ressalvas que condicionam a comparação
 
 - Há **uma geração por perfil**, todas com `gpt-oss-120b`, `temperature 0`, `reasoning_effort low` e 4096 tokens (`plano.json`). Diferenças pequenas podem ser ruído.
 - **6 dos 12 perfis não têm JaCoCo, PIT nem tsDetect.** Ao menos um teste falhou e o Maven parou em `BUILD FAILURE` no Surefire (`aluguel-completa/execucao.log`). As três suítes "completas" estão nesse grupo. Logo, as métricas não permitem afirmar que "completa" é a melhor.
