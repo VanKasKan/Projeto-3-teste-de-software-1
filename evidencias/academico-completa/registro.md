@@ -5,7 +5,7 @@ Copiem este modelo como `evidencias/<perfil>/registro.md` para cada perfil. Subs
 - Perfil: academico-completa
 - Consulta e tentativas: [tentativas/001](tentativas/001/), [tentativas/002](tentativas/002/) e [tentativas/003/metadados.json](tentativas/003/metadados.json)
 - Estado final da geração: `ok` (tentativa 003, HTTP 200, motivo de término `stop`, modelo retornado `openai/gpt-oss-120b`, 2114 tokens de prompt e 2042 de conclusão)
-- Ocorrências e decisões do grupo: as tentativas 001 e 002 retornaram HTTP 429 (limite de cota da Groq), com espera de 27 s e 3 s, e o script repetiu automaticamente até a resposta 200 da tentativa 003. A execução original da suíte teve 22 testes e 1 falha (`testBoundaryFrequencies`, caso `[2]`). Por causa dela, o `verify` foi interrompido e os relatórios de JaCoCo, PIT e tsDetect não foram gerados naquela execução.
+- Ocorrências e decisões do grupo: Testes ou ferramentas que não rodaram corretamente não geraram arquivos de evidencia, e o caminho no .md não leva a local nenhum.
 
 ## Arquivos do perfil
 
@@ -27,5 +27,4 @@ Copiem os relatórios gerados mantendo os nomes originais. Listem abaixo os arqu
 
 | Caso ou método | Situação original | Alteração ou exclusão | Motivo e regra da especificação, se aplicável |
 |---|---|---|---|
-| `testBoundaryFrequencies`, caso `[2]` (`75, 3.0, 3.0, 3.0`) | A IA esperava `REP` (comentário no código: "freq >=75, média =3"). A execução retornou `REC`. | Valor esperado alterado de `REP` para `REC` nesse caso. | Pela especificação, `REP` exige frequência de pelo menos 75% e média **menor que 3**. Com média igual a 3 e frequência de 75%, aplica-se "demais casos com média de pelo menos 3", que resulta em `REC`. O erro estava no oráculo da IA, e não no código de produção. |
- 
+| Classe principal | A classe principal era diferente do nome do arquivo | Modificado o nome da classe principal para o nome do arquivo | O Java exige que a classe principal tenha o mesmo nome que o arquivo |

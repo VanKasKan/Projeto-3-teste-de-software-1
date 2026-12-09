@@ -5,7 +5,7 @@ Copiem este modelo como `evidencias/<perfil>/registro.md` para cada perfil. Subs
 - Perfil: poquer-sem-analise
 - Consulta e tentativas: [tentativas/001](tentativas/001), [tentativas/002](tentativas/002), [tentativas/003](tentativas/003)
 - Estado final da geração: ok
-- Ocorrências e decisões do grupo: [descrição, ou nenhuma]
+- Ocorrências e decisões do grupo: Testes ou ferramentas que não rodaram corretamente não geraram arquivos de evidencia, e o caminho no .md não leva a local nenhum.
 
 ## Arquivos do perfil
 
@@ -30,6 +30,4 @@ Copiem os relatórios gerados mantendo os nomes originais. Listem abaixo os arqu
 
 | Caso ou método | Situação original | Alteração ou exclusão | Motivo e regra da especificação, se aplicável |
 |---|---|---|---|
-| [identificação] | [o que a IA gerou] | [o que mudou] | [justificativa] |
-
-Se não houve ajustes, escrevam `Nenhum ajuste`.
+| Classe principal | A classe principal era diferente do nome do arquivo | Modificado o nome da classe principal para o nome do arquivo | O Java exige que a classe principal tenha o mesmo nome que o arquivo |
